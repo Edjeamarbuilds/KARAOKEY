@@ -24,7 +24,31 @@ public class Main {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
+        List<Song> catalog = Arrays.asList(
+            new Song("Anak", "Freddie Aguilar"),
+            new Song("Bituing Walang Ningning", "Sharon Cuneta"),
+            new Song("Pangako Sa 'Yo", "Rey Valera"),
+            new Song("Kahit Maputi Na ang Buhok Ko", "Rey Valera"),
+            new Song("Sana Maulit Muli", "Gary Valenciano"),
+            new Song("Forevermore", "Side A"),
+            new Song("Harana", "Parokya ni Edgar"),
+            new Song("With a Smile", "Eraserheads"),
+            new Song("Ang Huling El Bimbo", "Eraserheads"),
+            new Song("Hinahanap-hanap Kita", "Rivermaya"),
+            new Song("You'll Be Safe Here", "Rivermaya"),
+            new Song("Huwag Na Huwag Mong Sasabihin", "Kitchie Nadal"),
+            new Song("Narda", "Kamikazee"),
+            new Song("Beer", "Itchyworms"),
+            new Song("Halik", "Aegis"),
+            new Song("Luha", "Aegis"),
+            new Song("Basang Basa sa Ulan", "Aegis"),
+            new Song("The Day You Said Goodnight", "Hale"),
+            new Song("Tadhana", "Up Dharma Down"),
+            new Song("Mundo", "IV of Spades"),
+            new Song("My Way", "Frank Sinatra")
+        );
+
         Song demoSong = new Song(
             "Midnight Lights",
             "Karaoke Demo",
@@ -35,19 +59,33 @@ public class Main {
         );
 
         System.out.println("==============================");
-        System.out.println("       JAVA KARAOKE DEMO      ");
+        System.out.println("     KARAOKE SONG CATALOG    ");
         System.out.println("==============================");
+        System.out.println("A starter list of popular karaoke favorites:");
+        for (int i = 0; i < catalog.size(); i++) {
+            Song song = catalog.get(i);
+            System.out.printf("%2d. %-35s - %s%n", i + 1, song.title, song.artist);
+        }
+
+        System.out.println();
+        System.out.println("Sample lyric display (original demo song):");
         System.out.println("Now singing: " + demoSong.title);
         System.out.println("Artist:      " + demoSong.artist);
         System.out.println("------------------------------");
 
+        long startTime = System.currentTimeMillis();
         for (LyricLine line : demoSong.lyrics) {
+            long cueTime = startTime + line.seconds * 1000L;
+            long waitTime = cueTime - System.currentTimeMillis();
+            if (waitTime > 0) {
+                Thread.sleep(waitTime);
+            }
             System.out.printf("[%s]  %s%n", formatTime(line.seconds), line.text);
         }
 
         System.out.println("------------------------------");
-        System.out.println("Demo finished! Choose a song and sing along.");
-        System.out.println("Note: This sample displays lyrics; it does not play audio.");
+        System.out.println("Catalog titles are listed for reference; lyrics and audio are not included.");
+        System.out.println("The sample lyrics are timed to appear live; audio playback is not included.");
     }
 
     private static String formatTime(int totalSeconds) {
